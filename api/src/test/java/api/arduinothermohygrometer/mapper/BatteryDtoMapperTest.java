@@ -1,13 +1,11 @@
 package api.arduinothermohygrometer.mapper;
 
-import java.time.LocalDateTime;
-
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import api.arduinothermohygrometer.dto.BatteryDto;
 import api.arduinothermohygrometer.model.Battery;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import java.time.LocalDateTime;
+import org.junit.jupiter.api.Test;
 
 class BatteryDtoMapperTest {
   private final BatteryDtoMapper batteryDtoMapper = new BatteryDtoMapper();

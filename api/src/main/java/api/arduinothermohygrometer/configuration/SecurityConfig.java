@@ -1,8 +1,16 @@
 package api.arduinothermohygrometer.configuration;
 
+import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
+import static org.springframework.security.config.Customizer.withDefaults;
+
+import api.arduinothermohygrometer.dto.ProblemDetailsDto;
+import api.arduinothermohygrometer.filter.PreAuthenticationRateLimitFilter;
+import api.arduinothermohygrometer.filter.RateLimitFilter;
+import api.arduinothermohygrometer.properties.CorsProperties;
+import api.arduinothermohygrometer.properties.RateLimitProperties;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.Duration;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,17 +30,7 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
-import api.arduinothermohygrometer.dto.ProblemDetailsDto;
-import api.arduinothermohygrometer.filter.PreAuthenticationRateLimitFilter;
-import api.arduinothermohygrometer.filter.RateLimitFilter;
-import api.arduinothermohygrometer.properties.CorsProperties;
-import api.arduinothermohygrometer.properties.RateLimitProperties;
-import jakarta.servlet.http.HttpServletResponse;
 import tools.jackson.databind.ObjectMapper;
-
-import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
-import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 public class SecurityConfig {

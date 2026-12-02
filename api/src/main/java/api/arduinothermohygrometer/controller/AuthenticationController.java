@@ -1,17 +1,16 @@
 package api.arduinothermohygrometer.controller;
 
-import org.springframework.http.CacheControl;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.RestController;
-
 import api.arduinothermohygrometer.api.AuthenticationApi;
 import api.arduinothermohygrometer.dto.JwtTokenDto;
 import api.arduinothermohygrometer.dto.JwtTokenResponse;
 import api.arduinothermohygrometer.model.IssuedToken;
 import api.arduinothermohygrometer.properties.SecurityProperties;
 import api.arduinothermohygrometer.service.JwtTokenService;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class AuthenticationController implements AuthenticationApi {

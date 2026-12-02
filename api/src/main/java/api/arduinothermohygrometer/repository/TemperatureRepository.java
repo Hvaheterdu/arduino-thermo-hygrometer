@@ -1,12 +1,11 @@
 package api.arduinothermohygrometer.repository;
 
+import api.arduinothermohygrometer.model.Temperature;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
-import api.arduinothermohygrometer.model.Temperature;
 
 public interface TemperatureRepository {
   Optional<Temperature> getTemperatureById(UUID id);

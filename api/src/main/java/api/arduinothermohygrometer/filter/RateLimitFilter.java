@@ -1,5 +1,18 @@
 package api.arduinothermohygrometer.filter;
 
+import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
+
+import api.arduinothermohygrometer.dto.ProblemDetailsDto;
+import api.arduinothermohygrometer.model.Limit;
+import api.arduinothermohygrometer.properties.RateLimitProperties;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+import io.github.bucket4j.Bucket;
+import io.github.bucket4j.ConsumptionProbe;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -7,30 +20,13 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HexFormat;
-
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
-
-import com.github.benmanes.caffeine.cache.Cache;
-import com.github.benmanes.caffeine.cache.Caffeine;
-
-import io.github.bucket4j.Bucket;
-import io.github.bucket4j.ConsumptionProbe;
-
-import api.arduinothermohygrometer.dto.ProblemDetailsDto;
-import api.arduinothermohygrometer.model.Limit;
-import api.arduinothermohygrometer.properties.RateLimitProperties;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import tools.jackson.databind.ObjectMapper;
-
-import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
 
 public class RateLimitFilter extends OncePerRequestFilter {
   private final ObjectMapper objectMapper;

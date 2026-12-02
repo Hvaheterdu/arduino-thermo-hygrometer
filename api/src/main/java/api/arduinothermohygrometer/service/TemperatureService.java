@@ -1,12 +1,11 @@
 package api.arduinothermohygrometer.service;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.UUID;
-
 import api.arduinothermohygrometer.exception.ResourceNotCreatedException;
 import api.arduinothermohygrometer.exception.ResourceNotFoundException;
 import api.arduinothermohygrometer.model.Temperature;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
 
 public interface TemperatureService {
   Temperature getTemperatureById(UUID id) throws ResourceNotFoundException;

@@ -1,16 +1,14 @@
 package api.arduinothermohygrometer.repository.implementation;
 
+import api.arduinothermohygrometer.model.Battery;
+import api.arduinothermohygrometer.repository.BatteryRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
-
-import api.arduinothermohygrometer.model.Battery;
-import api.arduinothermohygrometer.repository.BatteryRepository;
 
 @Repository
 public class BatteryRepositoryImpl implements BatteryRepository {

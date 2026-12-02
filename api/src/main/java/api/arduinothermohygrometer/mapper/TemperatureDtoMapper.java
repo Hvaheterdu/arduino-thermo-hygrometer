@@ -1,9 +1,8 @@
 package api.arduinothermohygrometer.mapper;
 
-import org.springframework.stereotype.Component;
-
 import api.arduinothermohygrometer.dto.TemperatureDto;
 import api.arduinothermohygrometer.model.Temperature;
+import org.springframework.stereotype.Component;
 
 @Component
 public class TemperatureDtoMapper {

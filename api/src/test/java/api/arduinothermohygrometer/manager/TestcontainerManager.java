@@ -3,12 +3,10 @@ package api.arduinothermohygrometer.manager;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.ZonedDateTime;
-
+import lombok.extern.slf4j.Slf4j;
 import org.flywaydb.core.Flyway;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.testcontainers.postgresql.PostgreSQLContainer;
-
-import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public abstract class TestcontainerManager {

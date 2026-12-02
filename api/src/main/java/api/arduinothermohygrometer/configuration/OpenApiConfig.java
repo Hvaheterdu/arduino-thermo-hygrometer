@@ -1,9 +1,9 @@
 package api.arduinothermohygrometer.configuration;
 
-import org.springframework.boot.info.BuildProperties;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-
+import api.arduinothermohygrometer.properties.OpenApiProperties;
+import api.arduinothermohygrometer.properties.OpenApiServerProperties;
+import api.arduinothermohygrometer.properties.OpenApiSingleServerProperties;
+import api.arduinothermohygrometer.properties.SecurityProperties;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
@@ -11,11 +11,9 @@ import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
-
-import api.arduinothermohygrometer.properties.OpenApiProperties;
-import api.arduinothermohygrometer.properties.OpenApiServerProperties;
-import api.arduinothermohygrometer.properties.OpenApiSingleServerProperties;
-import api.arduinothermohygrometer.properties.SecurityProperties;
+import org.springframework.boot.info.BuildProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class OpenApiConfig {

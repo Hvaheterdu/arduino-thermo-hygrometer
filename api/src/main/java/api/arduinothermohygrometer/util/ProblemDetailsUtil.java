@@ -1,15 +1,13 @@
 package api.arduinothermohygrometer.util;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-
-import org.slf4j.MDC;
-import org.springframework.http.HttpStatus;
-
 import api.arduinothermohygrometer.dto.ProblemDetailsDto;
 import jakarta.servlet.http.HttpServletRequest;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.slf4j.MDC;
+import org.springframework.http.HttpStatus;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ProblemDetailsUtil {

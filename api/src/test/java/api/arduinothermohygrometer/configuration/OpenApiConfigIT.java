@@ -1,7 +1,15 @@
 package api.arduinothermohygrometer.configuration;
 
-import java.util.List;
+import static org.assertj.core.api.Assertions.assertThat;
 
+import api.arduinothermohygrometer.properties.OpenApiProperties;
+import api.arduinothermohygrometer.properties.OpenApiServerProperties;
+import api.arduinothermohygrometer.properties.OpenApiSingleServerProperties;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.servers.Server;
+import io.swagger.v3.oas.models.servers.ServerVariable;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.info.BuildProperties;
@@ -9,17 +17,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
-
-import io.swagger.v3.oas.models.OpenAPI;
-import io.swagger.v3.oas.models.info.Info;
-import io.swagger.v3.oas.models.servers.Server;
-import io.swagger.v3.oas.models.servers.ServerVariable;
-
-import api.arduinothermohygrometer.properties.OpenApiProperties;
-import api.arduinothermohygrometer.properties.OpenApiServerProperties;
-import api.arduinothermohygrometer.properties.OpenApiSingleServerProperties;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 @ActiveProfiles("test")
 @AutoConfigureMockMvc

@@ -1,13 +1,11 @@
 package api.arduinothermohygrometer.mapper;
 
-import java.time.LocalDateTime;
-
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import api.arduinothermohygrometer.dto.TemperatureDto;
 import api.arduinothermohygrometer.model.Temperature;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import java.time.LocalDateTime;
+import org.junit.jupiter.api.Test;
 
 class TemperatureDtoMapperTest {
   private final TemperatureDtoMapper temperatureDtoMapper = new TemperatureDtoMapper();

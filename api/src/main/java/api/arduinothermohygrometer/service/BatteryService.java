@@ -1,12 +1,11 @@
 package api.arduinothermohygrometer.service;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.UUID;
-
 import api.arduinothermohygrometer.exception.ResourceNotCreatedException;
 import api.arduinothermohygrometer.exception.ResourceNotFoundException;
 import api.arduinothermohygrometer.model.Battery;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
 
 public interface BatteryService {
   Battery getBatteryById(UUID id) throws ResourceNotFoundException;

@@ -1,30 +1,26 @@
 package api.arduinothermohygrometer.filter;
 
-import java.io.IOException;
-import java.time.Duration;
-import java.time.Instant;
-
-import org.jspecify.annotations.NonNull;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.web.filter.OncePerRequestFilter;
-
-import com.github.benmanes.caffeine.cache.Cache;
-import com.github.benmanes.caffeine.cache.Caffeine;
-
-import io.github.bucket4j.Bucket;
-import io.github.bucket4j.ConsumptionProbe;
+import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
 
 import api.arduinothermohygrometer.dto.ProblemDetailsDto;
 import api.arduinothermohygrometer.model.Limit;
 import api.arduinothermohygrometer.properties.RateLimitProperties;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+import io.github.bucket4j.Bucket;
+import io.github.bucket4j.ConsumptionProbe;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.time.Duration;
+import java.time.Instant;
+import org.jspecify.annotations.NonNull;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.filter.OncePerRequestFilter;
 import tools.jackson.databind.ObjectMapper;
-
-import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
 
 public class PreAuthenticationRateLimitFilter extends OncePerRequestFilter {
   private final RateLimitProperties rateLimitProperties;

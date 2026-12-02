@@ -1,9 +1,14 @@
 package api.arduinothermohygrometer.exception;
 
+import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
+
+import api.arduinothermohygrometer.dto.ProblemDetailsDto;
+import api.arduinothermohygrometer.dto.ProblemDetailsValidationErrorDto;
+import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
-
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.MDC;
 import org.springframework.http.HttpHeaders;
@@ -17,13 +22,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-
-import api.arduinothermohygrometer.dto.ProblemDetailsDto;
-import api.arduinothermohygrometer.dto.ProblemDetailsValidationErrorDto;
-import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
-
-import static api.arduinothermohygrometer.util.ProblemDetailsUtil.buildProblemDetail;
 
 @Slf4j
 @RestControllerAdvice

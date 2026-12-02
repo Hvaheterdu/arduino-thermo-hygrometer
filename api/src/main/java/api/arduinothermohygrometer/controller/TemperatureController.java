@@ -1,17 +1,15 @@
 package api.arduinothermohygrometer.controller;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
-
 import api.arduinothermohygrometer.api.TemperatureApi;
 import api.arduinothermohygrometer.dto.TemperatureDto;
 import api.arduinothermohygrometer.mapper.TemperatureDtoMapper;
 import api.arduinothermohygrometer.model.Temperature;
 import api.arduinothermohygrometer.service.TemperatureService;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class TemperatureController implements TemperatureApi {

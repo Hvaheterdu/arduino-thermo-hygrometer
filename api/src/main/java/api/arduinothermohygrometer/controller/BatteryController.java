@@ -1,17 +1,15 @@
 package api.arduinothermohygrometer.controller;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
-
 import api.arduinothermohygrometer.api.BatteryApi;
 import api.arduinothermohygrometer.dto.BatteryDto;
 import api.arduinothermohygrometer.mapper.BatteryDtoMapper;
 import api.arduinothermohygrometer.model.Battery;
 import api.arduinothermohygrometer.service.BatteryService;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class BatteryController implements BatteryApi {

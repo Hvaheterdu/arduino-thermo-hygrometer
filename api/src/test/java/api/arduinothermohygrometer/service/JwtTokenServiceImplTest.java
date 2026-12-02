@@ -1,8 +1,15 @@
 package api.arduinothermohygrometer.service;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import api.arduinothermohygrometer.model.IssuedToken;
+import api.arduinothermohygrometer.properties.SecurityProperties;
+import api.arduinothermohygrometer.service.implementation.JwtTokenServiceImpl;
 import java.time.Duration;
 import java.util.List;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -15,15 +22,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
-
-import api.arduinothermohygrometer.model.IssuedToken;
-import api.arduinothermohygrometer.properties.SecurityProperties;
-import api.arduinothermohygrometer.service.implementation.JwtTokenServiceImpl;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 @ExtendWith({MockitoExtension.class})
 class JwtTokenServiceImplTest {

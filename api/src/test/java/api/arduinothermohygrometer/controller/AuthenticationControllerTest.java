@@ -1,5 +1,13 @@
 package api.arduinothermohygrometer.controller;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import api.arduinothermohygrometer.base.WebMvcTestBase;
+import api.arduinothermohygrometer.model.IssuedToken;
+import api.arduinothermohygrometer.service.JwtTokenService;
 import org.assertj.core.api.InstanceOfAssertFactories;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,15 +21,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
-
-import api.arduinothermohygrometer.base.WebMvcTestBase;
-import api.arduinothermohygrometer.model.IssuedToken;
-import api.arduinothermohygrometer.service.JwtTokenService;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 @AutoConfigureMockMvc(addFilters = false)
 @WebMvcTest(AuthenticationController.class)

@@ -1,11 +1,11 @@
 package api.arduinothermohygrometer.configuration;
 
+import api.arduinothermohygrometer.properties.SecurityProperties;
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import java.util.Base64;
 import java.util.Collection;
-
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -20,10 +20,6 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
-
-import com.nimbusds.jose.jwk.source.ImmutableSecret;
-
-import api.arduinothermohygrometer.properties.SecurityProperties;
 
 @Configuration
 public class JwtConfiguration {

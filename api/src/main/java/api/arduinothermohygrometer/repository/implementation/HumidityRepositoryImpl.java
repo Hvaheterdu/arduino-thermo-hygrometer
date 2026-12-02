@@ -1,16 +1,14 @@
 package api.arduinothermohygrometer.repository.implementation;
 
+import api.arduinothermohygrometer.model.Humidity;
+import api.arduinothermohygrometer.repository.HumidityRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
-
-import api.arduinothermohygrometer.model.Humidity;
-import api.arduinothermohygrometer.repository.HumidityRepository;
 
 @Repository
 public class HumidityRepositoryImpl implements HumidityRepository {

@@ -1,17 +1,15 @@
 package api.arduinothermohygrometer.controller;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
-
 import api.arduinothermohygrometer.api.HumidityApi;
 import api.arduinothermohygrometer.dto.HumidityDto;
 import api.arduinothermohygrometer.mapper.HumidityDtoMapper;
 import api.arduinothermohygrometer.model.Humidity;
 import api.arduinothermohygrometer.service.HumidityService;
+import java.time.LocalDateTime;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class HumidityController implements HumidityApi {

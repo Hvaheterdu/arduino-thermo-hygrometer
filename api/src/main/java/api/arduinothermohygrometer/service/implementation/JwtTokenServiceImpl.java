@@ -1,9 +1,11 @@
 package api.arduinothermohygrometer.service.implementation;
 
+import api.arduinothermohygrometer.model.IssuedToken;
+import api.arduinothermohygrometer.properties.SecurityProperties;
+import api.arduinothermohygrometer.service.JwtTokenService;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
-
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -11,10 +13,6 @@ import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
-
-import api.arduinothermohygrometer.model.IssuedToken;
-import api.arduinothermohygrometer.properties.SecurityProperties;
-import api.arduinothermohygrometer.service.JwtTokenService;
 
 @Service
 public class JwtTokenServiceImpl implements JwtTokenService {
