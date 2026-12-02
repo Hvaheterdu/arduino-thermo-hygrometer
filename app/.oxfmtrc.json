@@ -5,9 +5,11 @@
   "experimentalOperatorPosition": "start",
   "insertFinalNewline": true,
   "trailingComma": "none",
+  "tabWidth": 2,
   "printWidth": 120,
-  "semi": true,
-  "sortPackageJson": true,
+  "semi": false,
+  "singleQuote": false,
+  "sortPackageJson": false,
   "sortImports": true,
   "ignorePatterns": [
     ".idea",

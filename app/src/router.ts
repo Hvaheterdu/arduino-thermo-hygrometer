@@ -1,6 +1,6 @@
-import { createBrowserRouter, type DataRouter } from "react-router";
+import { createBrowserRouter, type DataRouter } from "react-router"
 
-import { App } from "@/App";
+import { App } from "@/App"
 
 export const router: DataRouter = createBrowserRouter(
   [
@@ -13,4 +13,4 @@ export const router: DataRouter = createBrowserRouter(
   {
     basename: import.meta.env.VITE_BASE_PATH
   }
-);
+)

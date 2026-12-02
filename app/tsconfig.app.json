@@ -10,7 +10,7 @@
     "target": "ESNext",
     "strict": true,
     "tsBuildInfoFile": "node_modules/.tsconfig/tsconfig.app.tsbuildinfo",
-    "types": ["@testing-library/dom", "@testing-library/jest-dom", "@testing-library/react", "vite/client"],
+    "types": ["@testing-library/jest-dom", "@testing-library/react", "vite/client", "vitest/globals", "node"],
     "useDefineForClassFields": true,
     /* Bundler mode */
     "isolatedModules": true,

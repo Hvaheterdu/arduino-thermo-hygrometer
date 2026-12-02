@@ -1,42 +1,72 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": [".idea", "dist", "coverage", "**/node_modules", "**/*.d.ts", "**/package-lock.json"],
-  "plugins": ["typescript", "oxc", "import", "react", "jsx-a11y", "vitest"],
-  "env": { "browser": true, "es2026": true },
-  "categories": { "correctness": "error", "suspicious": "error" },
+  "ignorePatterns": [".idea", "dist", "coverage", "node_modules", "**/*.d.ts", "package-lock.json"],
+  "jsPlugins": ["eslint-plugin-testing-library"],
+  "plugins": ["eslint", "import", "jsx-a11y", "oxc", "react", "typescript", "vitest"],
+  "env": {
+    "browser": true,
+    "node": true,
+    "vitest": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn",
+    "style": "off",
+    "pedantic": "off",
+    "restriction": "off",
+    "nursery": "off"
+  },
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
   "rules": {
-    "curly": ["error", "all"],
     "func-style": ["error", "expression"],
-    "import/no-unassigned-import": ["error", { "allow": ["**/*.css", "@testing-library/jest-dom/vitest"] }],
-    "import/no-cycle": "error",
-    "max-classes-per-file": ["error", { "max": 0, "ignoreExpressions": false }],
     "no-console": "error",
-    "no-undef": "error",
     "no-dupe-keys": "error",
     "no-duplicate-imports": "error",
     "no-irregular-whitespace": "error",
+    "no-undef": "error",
     "no-unsafe-optional-chaining": "error",
     "no-unreachable": "error",
     "no-useless-escape": "error",
     "no-var": "error",
-    "prefer-arrow-callback": ["error", { "allowNamedFunctions": false, "allowUnboundThis": false }],
     "prefer-const": "error",
-    "react/function-component-definition": [
-      "error",
-      { "namedComponents": "arrow-function", "unnamedComponents": "arrow-function" }
-    ],
-    "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "error",
-    "react/only-export-components": ["error", { "allowConstantExport": true }],
-    "react/react-in-jsx-scope": "off",
-    "typescript/consistent-type-imports": "error",
-    "typescript/no-explicit-any": "error",
+    "oxc/no-map-spread": "allow",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "typescript/await-thenable": "error",
+    "typescript/consistent-type-definitions": ["error", "type"],
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": "error",
-    "typescript/no-non-null-assertion": "error",
-    "typescript/consistent-return": "off",
-    "vitest/max-nested-describe": ["error", { "max": 2 }],
-    "@typescript-eslint/consistent-type-definitions": ["error", "type"]
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/prefer-nullish-coalescing": "error",
+    "typescript/prefer-optional-chain": "error",
+    "react/exhaustive-deps": "warn",
+    "react/jsx-no-target-blank": "error",
+    "react/no-children-prop": "error",
+    "react/only-export-components": "warn",
+    "react/purity": "off",
+    "react/rules-of-hooks": "error",
+    "react/react-in-jsx-scope": "off",
+    "vitest/max-nested-describe": [
+      "error",
+      {
+        "max": 3
+      }
+    ],
+    "vitest/no-focused-tests": "error",
+    "vitest/no-disabled-tests": "warn",
+    "testing-library/await-async-queries": "error",
+    "testing-library/no-debugging-utils": "warn",
+    "testing-library/prefer-user-event": "error"
   },
-  "settings": { "react": { "version": "19.3" } }
+  "settings": {
+    "react": {
+      "version": "19.3"
+    },
+    "vitest": {
+      "typecheck": true
+    }
+  }
 }

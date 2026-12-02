@@ -1,13 +1,13 @@
-import react from "@vitejs/plugin-react";
-import { msw } from "msw/vite";
-import { loadEnv } from "vite";
-import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react"
+import { msw } from "msw/vite"
+import { loadEnv } from "vite"
+import { defineConfig } from "vitest/config"
 
 export default defineConfig(({ command, mode, isPreview }) => {
-  const env = loadEnv(mode, import.meta.dirname, "VITE_");
-  const isDevServer = command === "serve" && !isPreview;
-  const apiUrl = isDevServer ? env.VITE_API_BASEURL_LOCAL : env[`VITE_API_BASEURL_${mode.toUpperCase()}`];
-  const apiOrigin = apiUrl && URL.canParse(apiUrl) ? new URL(apiUrl).origin : "";
+  const env = loadEnv(mode, import.meta.dirname, "VITE_")
+  const isDevServer = command === "serve" && !isPreview
+  const apiUrl = isDevServer ? env.VITE_API_BASEURL_LOCAL : env[`VITE_API_BASEURL_${mode.toUpperCase()}`]
+  const apiOrigin = apiUrl && URL.canParse(apiUrl) ? new URL(apiUrl).origin : ""
   const headers = {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
@@ -24,7 +24,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
       `connect-src 'self' ${apiOrigin}${isDevServer ? " ws://localhost:3000" : ""}`,
       "worker-src 'self'"
     ].join("; ")
-  };
+  }
 
   return {
     base: env.VITE_BASE_PATH,
@@ -45,5 +45,5 @@ export default defineConfig(({ command, mode, isPreview }) => {
         VITE_API_BASEURL_LOCAL: "http://localhost:5000"
       }
     }
-  };
-});
+  }
+})

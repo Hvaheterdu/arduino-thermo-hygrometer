@@ -6,15 +6,16 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
-    "skipLibCheck": true,
-    "strict": true,
     "noEmit": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "types": ["node"],
+    "skipLibCheck": true,
+    "strict": true,
+    "types": ["@testing-library/jest-dom", "@testing-library/react", "vite/client", "vitest/globals", "node"],
     "tsBuildInfoFile": "node_modules/.tsconfig/tsconfig.node.tsbuildinfo"
   },
+  "exclude": ["dist", "node_modules"],
   "include": ["vite.config.ts"]
 }
