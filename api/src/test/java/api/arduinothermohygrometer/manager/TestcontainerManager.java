@@ -25,13 +25,12 @@ public abstract class TestcontainerManager {
 
     Runtime.getRuntime()
         .addShutdownHook(
-            new Thread(
-                () -> {
-                  if (postgreSQLContainer != null) {
-                    log.info("JVM is shutting down! Stopping PostgreSQL-testcontainer...");
-                    stopAndClosePostgreSQLContainer();
-                  }
-                }));
+            new Thread(() -> {
+              if (postgreSQLContainer != null) {
+                log.info("JVM is shutting down! Stopping PostgreSQL-testcontainer...");
+                stopAndClosePostgreSQLContainer();
+              }
+            }));
   }
 
   private static synchronized void runPostgreSQLContainer() {
@@ -61,9 +60,7 @@ public abstract class TestcontainerManager {
   private static void migrateFlyway() {
     Flyway.configure()
         .dataSource(
-            postgreSQLContainer.getJdbcUrl(),
-            postgreSQLContainer.getUsername(),
-            postgreSQLContainer.getPassword())
+            postgreSQLContainer.getJdbcUrl(), postgreSQLContainer.getUsername(), postgreSQLContainer.getPassword())
         .encoding(StandardCharsets.ISO_8859_1)
         .locations("classpath:db/migration")
         .load()

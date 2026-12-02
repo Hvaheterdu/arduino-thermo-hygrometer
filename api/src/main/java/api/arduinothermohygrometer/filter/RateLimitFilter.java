@@ -37,8 +37,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
   private final RateLimitProperties rateLimitProperties;
   private final Cache<String, Bucket> buckets;
 
-  public RateLimitFilter(
-      final ObjectMapper objectMapper, final RateLimitProperties rateLimitProperties) {
+  public RateLimitFilter(final ObjectMapper objectMapper, final RateLimitProperties rateLimitProperties) {
     this.objectMapper = objectMapper;
     this.rateLimitProperties = rateLimitProperties;
     this.buckets =
@@ -92,8 +91,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
   private static String sha512(final String value) {
     try {
-      byte[] digest =
-          MessageDigest.getInstance("SHA-512").digest(value.getBytes(StandardCharsets.UTF_8));
+      byte[] digest = MessageDigest.getInstance("SHA-512").digest(value.getBytes(StandardCharsets.UTF_8));
       return HexFormat.of().formatHex(digest);
     } catch (NoSuchAlgorithmException exception) {
       throw new IllegalStateException("SHA-512 is not available", exception);
@@ -105,18 +103,14 @@ public class RateLimitFilter extends OncePerRequestFilter {
         key,
         _ ->
             Bucket.builder()
-                .addLimit(
-                    bandwidth ->
-                        bandwidth
-                            .capacity(limit.capacity())
-                            .refillGreedy(limit.capacity(), limit.refillPeriod()))
+                .addLimit(bandwidth ->
+                    bandwidth.capacity(limit.capacity()).refillGreedy(limit.capacity(), limit.refillPeriod()))
                 .build());
   }
 
   private void addRateLimitHeaders(
       final HttpServletResponse response, final ConsumptionProbe probe, final Limit limit) {
-    long resetEpochSeconds =
-        Instant.now().plusNanos(probe.getNanosToWaitForReset()).getEpochSecond();
+    long resetEpochSeconds = Instant.now().plusNanos(probe.getNanosToWaitForReset()).getEpochSecond();
     response.setHeader("X-RateLimit-Limit", String.valueOf(limit.capacity()));
     response.setHeader("X-RateLimit-Remaining", String.valueOf(probe.getRemainingTokens()));
     response.setHeader("X-RateLimit-Reset", String.valueOf(resetEpochSeconds));
@@ -128,8 +122,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
       final ConsumptionProbe consumptionProbe,
       final Limit limit)
       throws IOException {
-    long retryAfterSeconds =
-        Math.max(1L, Duration.ofNanos(consumptionProbe.getNanosToWaitForRefill()).toSeconds());
+    long retryAfterSeconds = Math.max(1L, Duration.ofNanos(consumptionProbe.getNanosToWaitForRefill()).toSeconds());
 
     addRateLimitHeaders(response, consumptionProbe, limit);
     response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());

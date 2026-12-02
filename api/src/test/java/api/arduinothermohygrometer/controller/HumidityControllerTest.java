@@ -40,10 +40,8 @@ class HumidityControllerTest extends WebMvcTestBase {
 
   @Autowired private ObjectMapper objectMapper;
 
-  ClassPathResource getHumiditiesResponseJson =
-      new ClassPathResource("testfiles/get_humidities_response.json");
-  ClassPathResource createHumidityResponseJson =
-      new ClassPathResource("testfiles/create_humidity_response.json");
+  ClassPathResource getHumiditiesResponseJson = new ClassPathResource("testfiles/get_humidities_response.json");
+  ClassPathResource createHumidityResponseJson = new ClassPathResource("testfiles/create_humidity_response.json");
 
   @Nested
   class GetMethods {
@@ -51,11 +49,9 @@ class HumidityControllerTest extends WebMvcTestBase {
     void givenValidRegisteredAt_thenReturn200OK() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
       List<Humidity> humidities =
-          List.of(
-              new Humidity(registeredAt, 20.01), new Humidity(registeredAt.plusHours(1), 90.01));
+          List.of(new Humidity(registeredAt, 20.01), new Humidity(registeredAt.plusHours(1), 90.01));
       when(humidityDtoMapper.toDto(any(Humidity.class))).thenCallRealMethod();
-      when(humidityService.getHumiditiesByDateOrTimestamp(registeredAt, true))
-          .thenReturn(humidities);
+      when(humidityService.getHumiditiesByDateOrTimestamp(registeredAt, true)).thenReturn(humidities);
 
       MvcTestResult result =
           mockMvcTester
@@ -72,9 +68,7 @@ class HumidityControllerTest extends WebMvcTestBase {
     void givenInvalidRegisteredAt_thenReturn404NotFound() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
       when(humidityService.getHumiditiesByDateOrTimestamp(registeredAt, true))
-          .thenThrow(
-              new ResourceNotFoundException(
-                  "Humidities registeredAt=" + registeredAt + " not found."));
+          .thenThrow(new ResourceNotFoundException("Humidities registeredAt=" + registeredAt + " not found."));
 
       MvcTestResult result =
           mockMvcTester
@@ -98,10 +92,7 @@ class HumidityControllerTest extends WebMvcTestBase {
     void givenValidHumidityDto_thenReturn201Created() {
       Humidity humidity = new Humidity(LocalDateTime.parse("2026-06-01T12:00:00"), 21.02);
       HumidityDto humidityDto =
-          HumidityDto.builder()
-              .registeredAt(humidity.getRegisteredAt())
-              .airHumidity(humidity.getAirHumidity())
-              .build();
+          HumidityDto.builder().registeredAt(humidity.getRegisteredAt()).airHumidity(humidity.getAirHumidity()).build();
       when(humidityDtoMapper.toModel(any(HumidityDto.class))).thenReturn(humidity);
       when(humidityService.createHumidity(any(Humidity.class))).thenReturn(humidity);
       when(humidityDtoMapper.toDto(any(Humidity.class))).thenReturn(humidityDto);
@@ -115,19 +106,13 @@ class HumidityControllerTest extends WebMvcTestBase {
               .content(requestJson)
               .exchange();
 
-      assertThat(result)
-          .hasStatus(HttpStatus.CREATED)
-          .bodyJson()
-          .isStrictlyEqualTo(createHumidityResponseJson);
+      assertThat(result).hasStatus(HttpStatus.CREATED).bodyJson().isStrictlyEqualTo(createHumidityResponseJson);
     }
 
     @Test
     void givenInvalidHumidityDto_thenReturn400BadRequest() {
       HumidityDto invalidHumidityDto =
-          HumidityDto.builder()
-              .registeredAt(LocalDateTime.parse("2026-06-01T12:00:00"))
-              .airHumidity(150.03)
-              .build();
+          HumidityDto.builder().registeredAt(LocalDateTime.parse("2026-06-01T12:00:00")).airHumidity(150.03).build();
       String requestJson = objectMapper.writeValueAsString(invalidHumidityDto);
 
       MvcTestResult result =
@@ -142,13 +127,9 @@ class HumidityControllerTest extends WebMvcTestBase {
           .hasStatus(HttpStatus.BAD_REQUEST)
           .bodyJson()
           .hasPathSatisfying(
-              "$.detail",
-              path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
-          .hasPathSatisfying(
-              "$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
-          .hasPathSatisfying(
-              "$.errors.[0].parameter",
-              path -> assertThat(path).asString().isEqualTo("airHumidity"));
+              "$.detail", path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
+          .hasPathSatisfying("$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
+          .hasPathSatisfying("$.errors.[0].parameter", path -> assertThat(path).asString().isEqualTo("airHumidity"));
     }
   }
 
@@ -173,9 +154,7 @@ class HumidityControllerTest extends WebMvcTestBase {
     @Test
     void givenInvalidRegisteredAt_thenReturn404NotFound() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
-      doThrow(
-              new ResourceNotFoundException(
-                  "Humidities registeredAt=" + registeredAt + " not found."))
+      doThrow(new ResourceNotFoundException("Humidities registeredAt=" + registeredAt + " not found."))
           .when(humidityService)
           .deleteHumiditiesByDateOrTimestamp(registeredAt, false);
 

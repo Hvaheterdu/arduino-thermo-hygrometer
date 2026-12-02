@@ -65,11 +65,7 @@ public class SecurityConfig {
         writeProblemDetails(
             response,
             buildProblemDetail(
-                HttpStatus.FORBIDDEN,
-                "forbidden",
-                "Forbidden.",
-                accessDeniedException.getMessage(),
-                request));
+                HttpStatus.FORBIDDEN, "forbidden", "Forbidden.", accessDeniedException.getMessage(), request));
   }
 
   @Bean
@@ -106,8 +102,7 @@ public class SecurityConfig {
   }
 
   @Bean
-  RateLimitFilter rateLimitingFilter(
-      final ObjectMapper objectMapper, final RateLimitProperties rateLimitProperties) {
+  RateLimitFilter rateLimitingFilter(final ObjectMapper objectMapper, final RateLimitProperties rateLimitProperties) {
     return new RateLimitFilter(objectMapper, rateLimitProperties);
   }
 
@@ -120,55 +115,41 @@ public class SecurityConfig {
       final PreAuthenticationRateLimitFilter preAuthenticationRateLimitFilter,
       final RateLimitFilter rateLimitFilter) {
     return httpSecurity
-        .authorizeHttpRequests(
-            authorizationManagerRequestMatcherRegistry ->
-                authorizationManagerRequestMatcherRegistry
-                    .requestMatchers(HttpMethod.POST, "/auth/token")
-                    .permitAll()
-                    .requestMatchers(
-                        "/actuator/health",
-                        "/actuator/health/liveness",
-                        "/actuator/health/readiness")
-                    .permitAll()
-                    .requestMatchers(
-                        "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**")
-                    .permitAll()
-                    .requestMatchers("/actuator/**")
-                    .hasRole("ACTUATOR")
-                    .requestMatchers("/api/**")
-                    .hasRole("API_ADMIN")
-                    .anyRequest()
-                    .denyAll())
-        .cors(
-            httpSecurityCorsConfigurer ->
-                httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
+        .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
+            authorizationManagerRequestMatcherRegistry
+                .requestMatchers(HttpMethod.POST, "/auth/token")
+                .permitAll()
+                .requestMatchers("/actuator/health", "/actuator/health/liveness", "/actuator/health/readiness")
+                .permitAll()
+                .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**")
+                .permitAll()
+                .requestMatchers("/actuator/**")
+                .hasRole("ACTUATOR")
+                .requestMatchers("/api/**")
+                .hasRole("API_ADMIN")
+                .anyRequest()
+                .denyAll())
+        .cors(httpSecurityCorsConfigurer -> httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
         .csrf(AbstractHttpConfigurer::disable)
-        .sessionManagement(
-            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .headers(
-            headersConfigurer ->
-                headersConfigurer
-                    .contentTypeOptions(withDefaults())
-                    .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny)
-                    .cacheControl(withDefaults())
-                    .referrerPolicy(
-                        referrerPolicyConfig ->
-                            referrerPolicyConfig.policy(ReferrerPolicy.NO_REFERRER))
-                    .httpStrictTransportSecurity(
-                        hstsConfig -> {
-                          hstsConfig.includeSubDomains(true);
-                          hstsConfig.maxAgeInSeconds(ONE_YEAR_IN_SECONDS);
-                        }))
-        .exceptionHandling(
-            httpSecurityExceptionHandlingConfigurer ->
-                httpSecurityExceptionHandlingConfigurer
-                    .authenticationEntryPoint(authenticationEntryPoint)
-                    .accessDeniedHandler(accessDeniedHandler))
-        .oauth2ResourceServer(
-            oauth2 ->
-                oauth2
-                    .authenticationEntryPoint(authenticationEntryPoint)
-                    .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)))
+        .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .headers(headersConfigurer ->
+            headersConfigurer
+                .contentTypeOptions(withDefaults())
+                .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny)
+                .cacheControl(withDefaults())
+                .referrerPolicy(referrerPolicyConfig -> referrerPolicyConfig.policy(ReferrerPolicy.NO_REFERRER))
+                .httpStrictTransportSecurity(hstsConfig -> {
+                  hstsConfig.includeSubDomains(true);
+                  hstsConfig.maxAgeInSeconds(ONE_YEAR_IN_SECONDS);
+                }))
+        .exceptionHandling(httpSecurityExceptionHandlingConfigurer ->
+            httpSecurityExceptionHandlingConfigurer
+                .authenticationEntryPoint(authenticationEntryPoint)
+                .accessDeniedHandler(accessDeniedHandler))
+        .oauth2ResourceServer(oauth2 ->
+            oauth2
+                .authenticationEntryPoint(authenticationEntryPoint)
+                .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)))
         .addFilterBefore(preAuthenticationRateLimitFilter, BearerTokenAuthenticationFilter.class)
         .addFilterAfter(rateLimitFilter, BearerTokenAuthenticationFilter.class)
         .build();

@@ -31,19 +31,18 @@ public class TemperatureServiceImpl implements TemperatureService {
     Temperature temperature =
         temperatureRepository
             .getTemperatureById(id)
-            .orElseThrow(
-                () -> {
-                  log.error("Temperature with id={} not found.", id);
-                  return new ResourceNotFoundException("Temperature not found.");
-                });
+            .orElseThrow(() -> {
+              log.error("Temperature with id={} not found.", id);
+              return new ResourceNotFoundException("Temperature not found.");
+            });
 
     log.info("Temperature with id={} retrieved.", id);
     return temperature;
   }
 
   @Override
-  public List<Temperature> getTemperaturesByDateOrTimestamp(
-      final LocalDateTime registeredAt, final boolean dateOnly) throws ResourceNotFoundException {
+  public List<Temperature> getTemperaturesByDateOrTimestamp(final LocalDateTime registeredAt, final boolean dateOnly)
+      throws ResourceNotFoundException {
     log.info("Retrieving temperatures registeredAt={}, dateOnly={}.", registeredAt, dateOnly);
 
     List<Temperature> temperatures =
@@ -55,9 +54,7 @@ public class TemperatureServiceImpl implements TemperatureService {
       log.info(REGISTERED_AT_NOT_FOUND, registeredAt);
       throw new ResourceNotFoundException(
           "Temperatures not found for "
-              + (dateOnly
-                  ? "date " + registeredAt.toLocalDate() + "."
-                  : "timestamp " + registeredAt + "."));
+              + (dateOnly ? "date " + registeredAt.toLocalDate() + "." : "timestamp " + registeredAt + "."));
     }
 
     log.info("Temperatures registeredAt={} retrieved.", registeredAt);
@@ -65,18 +62,16 @@ public class TemperatureServiceImpl implements TemperatureService {
   }
 
   @Override
-  public Temperature createTemperature(final Temperature temperature)
-      throws ResourceNotCreatedException {
+  public Temperature createTemperature(final Temperature temperature) throws ResourceNotCreatedException {
     log.info("Creating temperature.");
 
     Temperature createdTemperature =
         temperatureRepository
             .createTemperature(temperature)
-            .orElseThrow(
-                () -> {
-                  log.error("Temperature cannot be created.");
-                  return new ResourceNotCreatedException("Temperature cannot be created.");
-                });
+            .orElseThrow(() -> {
+              log.error("Temperature cannot be created.");
+              return new ResourceNotCreatedException("Temperature cannot be created.");
+            });
 
     log.info(
         "Temperature with id={} and registered_at={} created.",
@@ -86,8 +81,8 @@ public class TemperatureServiceImpl implements TemperatureService {
   }
 
   @Override
-  public void deleteTemperaturesByDateOrTimestamp(
-      final LocalDateTime registeredAt, final boolean dateOnly) throws ResourceNotFoundException {
+  public void deleteTemperaturesByDateOrTimestamp(final LocalDateTime registeredAt, final boolean dateOnly)
+      throws ResourceNotFoundException {
     log.info("Deleting temperatures registeredAt={}, dateOnly={}.", registeredAt, dateOnly);
 
     List<Temperature> temperatures =
@@ -99,17 +94,13 @@ public class TemperatureServiceImpl implements TemperatureService {
       log.info(REGISTERED_AT_NOT_FOUND, registeredAt);
       throw new ResourceNotFoundException(
           "Temperatures not found for "
-              + (dateOnly
-                  ? "date " + registeredAt.toLocalDate() + "."
-                  : "timestamp " + registeredAt + "."));
+              + (dateOnly ? "date " + registeredAt.toLocalDate() + "." : "timestamp " + registeredAt + "."));
     }
 
     Temperature firstTemperature = temperatures.getFirst();
     if (dateOnly) {
-      temperatureRepository.deleteTemperaturesByDate(
-          firstTemperature.getRegisteredAt().toLocalDate());
-      log.info(
-          "Deleted temperatures with date={}.", firstTemperature.getRegisteredAt().toLocalDate());
+      temperatureRepository.deleteTemperaturesByDate(firstTemperature.getRegisteredAt().toLocalDate());
+      log.info("Deleted temperatures with date={}.", firstTemperature.getRegisteredAt().toLocalDate());
     } else {
       temperatureRepository.deleteTemperatureByTimestamp(firstTemperature.getRegisteredAt());
       log.info("Deleted temperature with timestamp={}.", firstTemperature.getRegisteredAt());

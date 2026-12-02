@@ -22,8 +22,7 @@ public class JwtTokenServiceImpl implements JwtTokenService {
   private final JwtEncoder jwtEncoder;
   private final SecurityProperties securityProperties;
 
-  public JwtTokenServiceImpl(
-      final JwtEncoder jwtEncoder, final SecurityProperties securityProperties) {
+  public JwtTokenServiceImpl(final JwtEncoder jwtEncoder, final SecurityProperties securityProperties) {
     this.clock = Clock.systemUTC();
     this.jwtEncoder = jwtEncoder;
     this.securityProperties = securityProperties;
@@ -47,7 +46,6 @@ public class JwtTokenServiceImpl implements JwtTokenService {
     JwsHeader header = JwsHeader.with(MacAlgorithm.HS512).build();
     Jwt jwt = jwtEncoder.encode(JwtEncoderParameters.from(header, claims));
 
-    return new IssuedToken(
-        jwt.getTokenValue(), "Bearer", securityProperties.accessTokenTtl().toSeconds());
+    return new IssuedToken(jwt.getTokenValue(), "Bearer", securityProperties.accessTokenTtl().toSeconds());
   }
 }

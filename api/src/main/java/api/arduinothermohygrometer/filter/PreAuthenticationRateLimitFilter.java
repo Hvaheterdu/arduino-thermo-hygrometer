@@ -68,9 +68,7 @@ public class PreAuthenticationRateLimitFilter extends OncePerRequestFilter {
 
   private Limit limitFor(final String path) {
     if ("/auth/token".equals(path)) {
-      return new Limit(
-          rateLimitProperties.authenticationCapacity(),
-          rateLimitProperties.authenticationRefillPeriod());
+      return new Limit(rateLimitProperties.authenticationCapacity(), rateLimitProperties.authenticationRefillPeriod());
     }
     if (path.startsWith("/api/")) {
       return new Limit(rateLimitProperties.apiCapacity(), rateLimitProperties.apiRefillPeriod());
@@ -84,11 +82,8 @@ public class PreAuthenticationRateLimitFilter extends OncePerRequestFilter {
         key,
         _ ->
             Bucket.builder()
-                .addLimit(
-                    bandwidth ->
-                        bandwidth
-                            .capacity(limit.capacity())
-                            .refillGreedy(limit.capacity(), limit.refillPeriod()))
+                .addLimit(bandwidth ->
+                    bandwidth.capacity(limit.capacity()).refillGreedy(limit.capacity(), limit.refillPeriod()))
                 .build());
   }
 
@@ -98,10 +93,8 @@ public class PreAuthenticationRateLimitFilter extends OncePerRequestFilter {
       final ConsumptionProbe probe,
       final Limit limit)
       throws IOException {
-    long retryAfterSeconds =
-        Math.max(1L, Duration.ofNanos(probe.getNanosToWaitForRefill()).toSeconds());
-    long resetEpochSeconds =
-        Instant.now().plusNanos(probe.getNanosToWaitForReset()).getEpochSecond();
+    long retryAfterSeconds = Math.max(1L, Duration.ofNanos(probe.getNanosToWaitForRefill()).toSeconds());
+    long resetEpochSeconds = Instant.now().plusNanos(probe.getNanosToWaitForReset()).getEpochSecond();
 
     response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
     response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);

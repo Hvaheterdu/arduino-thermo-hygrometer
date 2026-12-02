@@ -14,8 +14,7 @@ class TemperatureDtoMapperTest {
 
   @Test
   void givenValidTemperatureDto_thenReturnTemperature() {
-    TemperatureDto temperatureDto =
-        TemperatureDto.builder().registeredAt(LocalDateTime.now()).temp(86.123).build();
+    TemperatureDto temperatureDto = TemperatureDto.builder().registeredAt(LocalDateTime.now()).temp(86.123).build();
 
     Temperature result = temperatureDtoMapper.toModel(temperatureDto);
 

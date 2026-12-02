@@ -19,8 +19,7 @@ public class TemperatureController implements TemperatureApi {
   private final TemperatureDtoMapper temperatureDtoMapper;
 
   public TemperatureController(
-      final TemperatureService temperatureService,
-      final TemperatureDtoMapper temperatureDtoMapper) {
+      final TemperatureService temperatureService, final TemperatureDtoMapper temperatureDtoMapper) {
     this.temperatureService = temperatureService;
     this.temperatureDtoMapper = temperatureDtoMapper;
   }
@@ -28,10 +27,8 @@ public class TemperatureController implements TemperatureApi {
   @Override
   public ResponseEntity<List<TemperatureDto>> getTemperaturesByDateOrTimestamp(
       final LocalDateTime registeredAt, final boolean dateOnly) {
-    List<Temperature> temperatures =
-        temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, dateOnly);
-    List<TemperatureDto> temperatureDtos =
-        temperatures.stream().map(temperatureDtoMapper::toDto).toList();
+    List<Temperature> temperatures = temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, dateOnly);
+    List<TemperatureDto> temperatureDtos = temperatures.stream().map(temperatureDtoMapper::toDto).toList();
     return ResponseEntity.ok(temperatureDtos);
   }
 
@@ -39,8 +36,7 @@ public class TemperatureController implements TemperatureApi {
   public ResponseEntity<TemperatureDto> createTemperature(final TemperatureDto temperatureDto) {
     Temperature temperature = temperatureDtoMapper.toModel(temperatureDto);
     Temperature createdTemperature = temperatureService.createTemperature(temperature);
-    return ResponseEntity.status(HttpStatus.CREATED)
-        .body(temperatureDtoMapper.toDto(createdTemperature));
+    return ResponseEntity.status(HttpStatus.CREATED).body(temperatureDtoMapper.toDto(createdTemperature));
   }
 
   @Override

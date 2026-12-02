@@ -31,19 +31,18 @@ public class HumidityServiceImpl implements HumidityService {
     Humidity humidity =
         humidityRepository
             .getHumidityById(id)
-            .orElseThrow(
-                () -> {
-                  log.error("Humidity with id={} not found.", id);
-                  return new ResourceNotFoundException("Humidity not found.");
-                });
+            .orElseThrow(() -> {
+              log.error("Humidity with id={} not found.", id);
+              return new ResourceNotFoundException("Humidity not found.");
+            });
 
     log.info("Humidity with id={} retrieved.", id);
     return humidity;
   }
 
   @Override
-  public List<Humidity> getHumiditiesByDateOrTimestamp(
-      final LocalDateTime registeredAt, final boolean dateOnly) throws ResourceNotFoundException {
+  public List<Humidity> getHumiditiesByDateOrTimestamp(final LocalDateTime registeredAt, final boolean dateOnly)
+      throws ResourceNotFoundException {
     log.info("Retrieving humidities registeredAt={}, dateOnly={}.", registeredAt, dateOnly);
 
     List<Humidity> humidities =
@@ -55,9 +54,7 @@ public class HumidityServiceImpl implements HumidityService {
       log.info(REGISTERED_AT_NOT_FOUND, registeredAt);
       throw new ResourceNotFoundException(
           "Humidities not found for "
-              + (dateOnly
-                  ? "date " + registeredAt.toLocalDate() + "."
-                  : "timestamp " + registeredAt + "."));
+              + (dateOnly ? "date " + registeredAt.toLocalDate() + "." : "timestamp " + registeredAt + "."));
     }
 
     log.info("Humidities registeredAt={} retrieved.", registeredAt);
@@ -71,11 +68,10 @@ public class HumidityServiceImpl implements HumidityService {
     Humidity createdHumidity =
         humidityRepository
             .createHumidity(humidity)
-            .orElseThrow(
-                () -> {
-                  log.error("Humidity cannot be created.");
-                  return new ResourceNotCreatedException("Humidity cannot be created.");
-                });
+            .orElseThrow(() -> {
+              log.error("Humidity cannot be created.");
+              return new ResourceNotCreatedException("Humidity cannot be created.");
+            });
 
     log.info(
         "Humidity with id={} and registered_at={} created.",
@@ -85,8 +81,8 @@ public class HumidityServiceImpl implements HumidityService {
   }
 
   @Override
-  public void deleteHumiditiesByDateOrTimestamp(
-      final LocalDateTime registeredAt, final boolean dateOnly) throws ResourceNotFoundException {
+  public void deleteHumiditiesByDateOrTimestamp(final LocalDateTime registeredAt, final boolean dateOnly)
+      throws ResourceNotFoundException {
     log.info("Deleting humidities registeredAt={}, dateOnly={}.", registeredAt, dateOnly);
 
     List<Humidity> humidities =
@@ -98,9 +94,7 @@ public class HumidityServiceImpl implements HumidityService {
       log.info(REGISTERED_AT_NOT_FOUND, registeredAt);
       throw new ResourceNotFoundException(
           "Humidities not found for "
-              + (dateOnly
-                  ? "date " + registeredAt.toLocalDate() + "."
-                  : "timestamp " + registeredAt + "."));
+              + (dateOnly ? "date " + registeredAt.toLocalDate() + "." : "timestamp " + registeredAt + "."));
     }
 
     Humidity firstHumidity = humidities.getFirst();

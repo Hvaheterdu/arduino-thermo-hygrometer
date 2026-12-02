@@ -6,7 +6,4 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "info")
 @Validated
 public record OpenApiProperties(
-    String title,
-    String description,
-    OpenApiContactProperties contact,
-    OpenApiLicenseProperties license) {}
+    String title, String description, OpenApiContactProperties contact, OpenApiLicenseProperties license) {}

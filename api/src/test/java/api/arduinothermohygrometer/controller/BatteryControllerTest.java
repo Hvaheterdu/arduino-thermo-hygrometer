@@ -40,18 +40,15 @@ class BatteryControllerTest extends WebMvcTestBase {
 
   @Autowired private ObjectMapper objectMapper;
 
-  ClassPathResource getBatteriesResponseJson =
-      new ClassPathResource("testfiles/get_batteries_response.json");
-  ClassPathResource createBatteryResponseJson =
-      new ClassPathResource("testfiles/create_battery_response.json");
+  ClassPathResource getBatteriesResponseJson = new ClassPathResource("testfiles/get_batteries_response.json");
+  ClassPathResource createBatteryResponseJson = new ClassPathResource("testfiles/create_battery_response.json");
 
   @Nested
   class GetMethods {
     @Test
     void givenValidRegisteredAt_thenReturn200OK() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
-      List<Battery> batteries =
-          List.of(new Battery(registeredAt, 95), new Battery(registeredAt.plusHours(1), 90));
+      List<Battery> batteries = List.of(new Battery(registeredAt, 95), new Battery(registeredAt.plusHours(1), 90));
       when(batteryDtoMapper.toDto(any(Battery.class))).thenCallRealMethod();
       when(batteryService.getBatteriesByDateOrTimestamp(registeredAt, true)).thenReturn(batteries);
 
@@ -70,9 +67,7 @@ class BatteryControllerTest extends WebMvcTestBase {
     void givenInvalidRegisteredAt_thenReturn404NotFound() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
       when(batteryService.getBatteriesByDateOrTimestamp(registeredAt, true))
-          .thenThrow(
-              new ResourceNotFoundException(
-                  "Batteries registeredAt=" + registeredAt + " not found."));
+          .thenThrow(new ResourceNotFoundException("Batteries registeredAt=" + registeredAt + " not found."));
 
       MvcTestResult result =
           mockMvcTester
@@ -113,19 +108,13 @@ class BatteryControllerTest extends WebMvcTestBase {
               .content(requestJson)
               .exchange();
 
-      assertThat(result)
-          .hasStatus(HttpStatus.CREATED)
-          .bodyJson()
-          .isStrictlyEqualTo(createBatteryResponseJson);
+      assertThat(result).hasStatus(HttpStatus.CREATED).bodyJson().isStrictlyEqualTo(createBatteryResponseJson);
     }
 
     @Test
     void givenInvalidBatteryDto_thenReturn400BadRequest() {
       BatteryDto invalidBatteryDto =
-          BatteryDto.builder()
-              .registeredAt(LocalDateTime.parse("2026-06-01T12:00:00"))
-              .batteryStatus(105)
-              .build();
+          BatteryDto.builder().registeredAt(LocalDateTime.parse("2026-06-01T12:00:00")).batteryStatus(105).build();
       String requestJson = objectMapper.writeValueAsString(invalidBatteryDto);
 
       MvcTestResult result =
@@ -140,13 +129,9 @@ class BatteryControllerTest extends WebMvcTestBase {
           .hasStatus(HttpStatus.BAD_REQUEST)
           .bodyJson()
           .hasPathSatisfying(
-              "$.detail",
-              path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
-          .hasPathSatisfying(
-              "$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
-          .hasPathSatisfying(
-              "$.errors.[0].parameter",
-              path -> assertThat(path).asString().isEqualTo("batteryStatus"));
+              "$.detail", path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
+          .hasPathSatisfying("$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
+          .hasPathSatisfying("$.errors.[0].parameter", path -> assertThat(path).asString().isEqualTo("batteryStatus"));
     }
   }
 
@@ -171,9 +156,7 @@ class BatteryControllerTest extends WebMvcTestBase {
     @Test
     void givenInvalidRegisteredAt_thenReturn404NotFound() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
-      doThrow(
-              new ResourceNotFoundException(
-                  "Batteries registeredAt=" + registeredAt + " not found."))
+      doThrow(new ResourceNotFoundException("Batteries registeredAt=" + registeredAt + " not found."))
           .when(batteryService)
           .deleteBatteriesByDateOrTimestamp(registeredAt, false);
 

@@ -34,9 +34,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
       @NonNull final HttpHeaders httpHeaders,
       @NonNull final HttpStatusCode httpStatusCode,
       @NonNull final WebRequest webRequest) {
-    log.error(
-        "Method argument not valid exception with message={}",
-        methodArgumentNotValidException.getMessage());
+    log.error("Method argument not valid exception with message={}", methodArgumentNotValidException.getMessage());
 
     List<ProblemDetailsValidationErrorDto> errors =
         methodArgumentNotValidException.getBindingResult().getFieldErrors().stream()
@@ -73,19 +71,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     log.error("Invalid credentials message={}", badCredentialsException.getMessage());
     ProblemDetailsDto body =
         buildProblemDetail(
-            HttpStatus.UNAUTHORIZED,
-            "unauthorized",
-            "Unauthorized.",
-            badCredentialsException.getMessage(),
-            request);
+            HttpStatus.UNAUTHORIZED, "unauthorized", "Unauthorized.", badCredentialsException.getMessage(), request);
     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(body);
   }
 
   @ExceptionHandler(ResourceNotFoundException.class)
   public ResponseEntity<ProblemDetailsDto> handleResourceNotFound(
       final ResourceNotFoundException resourceNotFoundException, final HttpServletRequest request) {
-    log.error(
-        "Resource not found exception with message={}", resourceNotFoundException.getMessage());
+    log.error("Resource not found exception with message={}", resourceNotFoundException.getMessage());
     ProblemDetailsDto body =
         buildProblemDetail(
             HttpStatus.NOT_FOUND,
@@ -98,10 +91,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
   @ExceptionHandler(ResourceNotCreatedException.class)
   public ResponseEntity<ProblemDetailsDto> handleResourceNotCreated(
-      final ResourceNotCreatedException resourceNotCreatedException,
-      final HttpServletRequest request) {
-    log.error(
-        "Resource not created exception with message={}", resourceNotCreatedException.getMessage());
+      final ResourceNotCreatedException resourceNotCreatedException, final HttpServletRequest request) {
+    log.error("Resource not created exception with message={}", resourceNotCreatedException.getMessage());
     ProblemDetailsDto body =
         buildProblemDetail(
             HttpStatus.BAD_REQUEST,

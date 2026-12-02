@@ -40,10 +40,8 @@ class TemperatureControllerTest extends WebMvcTestBase {
 
   @Autowired private ObjectMapper objectMapper;
 
-  ClassPathResource getTemperaturesResponseJson =
-      new ClassPathResource("testfiles/get_temperatures_response.json");
-  ClassPathResource createTemperatureResponseJson =
-      new ClassPathResource("testfiles/create_temperature_response.json");
+  ClassPathResource getTemperaturesResponseJson = new ClassPathResource("testfiles/get_temperatures_response.json");
+  ClassPathResource createTemperatureResponseJson = new ClassPathResource("testfiles/create_temperature_response.json");
 
   @Nested
   class GetMethods {
@@ -51,12 +49,9 @@ class TemperatureControllerTest extends WebMvcTestBase {
     void givenValidRegisteredAt_thenReturn200OK() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
       List<Temperature> temperatures =
-          List.of(
-              new Temperature(registeredAt, 20.01),
-              new Temperature(registeredAt.plusHours(1), 90.01));
+          List.of(new Temperature(registeredAt, 20.01), new Temperature(registeredAt.plusHours(1), 90.01));
       when(temperatureDtoMapper.toDto(any(Temperature.class))).thenCallRealMethod();
-      when(temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, true))
-          .thenReturn(temperatures);
+      when(temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, true)).thenReturn(temperatures);
 
       MvcTestResult result =
           mockMvcTester
@@ -73,9 +68,7 @@ class TemperatureControllerTest extends WebMvcTestBase {
     void givenInvalidRegisteredAt_thenReturn404NotFound() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
       when(temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, true))
-          .thenThrow(
-              new ResourceNotFoundException(
-                  "Temperatures registeredAt=" + registeredAt + " not found."));
+          .thenThrow(new ResourceNotFoundException("Temperatures registeredAt=" + registeredAt + " not found."));
 
       MvcTestResult result =
           mockMvcTester
@@ -99,10 +92,7 @@ class TemperatureControllerTest extends WebMvcTestBase {
     void givenValidTemperatureDto_thenReturn201Created() {
       Temperature temperature = new Temperature(LocalDateTime.parse("2026-06-01T12:00:00"), 21.01);
       TemperatureDto temperatureDto =
-          TemperatureDto.builder()
-              .registeredAt(temperature.getRegisteredAt())
-              .temp(temperature.getTemp())
-              .build();
+          TemperatureDto.builder().registeredAt(temperature.getRegisteredAt()).temp(temperature.getTemp()).build();
       when(temperatureDtoMapper.toModel(any(TemperatureDto.class))).thenReturn(temperature);
       when(temperatureService.createTemperature(any(Temperature.class))).thenReturn(temperature);
       when(temperatureDtoMapper.toDto(any(Temperature.class))).thenReturn(temperatureDto);
@@ -116,19 +106,13 @@ class TemperatureControllerTest extends WebMvcTestBase {
               .content(requestJson)
               .exchange();
 
-      assertThat(result)
-          .hasStatus(HttpStatus.CREATED)
-          .bodyJson()
-          .isStrictlyEqualTo(createTemperatureResponseJson);
+      assertThat(result).hasStatus(HttpStatus.CREATED).bodyJson().isStrictlyEqualTo(createTemperatureResponseJson);
     }
 
     @Test
     void givenInvalidTemperatureDto_thenReturn400BadRequest() {
       TemperatureDto invalidTemperatureDto =
-          TemperatureDto.builder()
-              .registeredAt(LocalDateTime.parse("2026-06-01T12:00:00"))
-              .temp(150.03)
-              .build();
+          TemperatureDto.builder().registeredAt(LocalDateTime.parse("2026-06-01T12:00:00")).temp(150.03).build();
       String requestJson = objectMapper.writeValueAsString(invalidTemperatureDto);
 
       MvcTestResult result =
@@ -143,12 +127,9 @@ class TemperatureControllerTest extends WebMvcTestBase {
           .hasStatus(HttpStatus.BAD_REQUEST)
           .bodyJson()
           .hasPathSatisfying(
-              "$.detail",
-              path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
-          .hasPathSatisfying(
-              "$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
-          .hasPathSatisfying(
-              "$.errors.[0].parameter", path -> assertThat(path).asString().isEqualTo("temp"));
+              "$.detail", path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
+          .hasPathSatisfying("$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
+          .hasPathSatisfying("$.errors.[0].parameter", path -> assertThat(path).asString().isEqualTo("temp"));
     }
   }
 
@@ -173,9 +154,7 @@ class TemperatureControllerTest extends WebMvcTestBase {
     @Test
     void givenInvalidRegisteredAt_thenReturn404NotFound() {
       LocalDateTime registeredAt = LocalDateTime.parse("2026-06-01T12:00:00");
-      doThrow(
-              new ResourceNotFoundException(
-                  "Temperatures registeredAt=" + registeredAt + " not found."))
+      doThrow(new ResourceNotFoundException("Temperatures registeredAt=" + registeredAt + " not found."))
           .when(temperatureService)
           .deleteTemperaturesByDateOrTimestamp(registeredAt, false);
 

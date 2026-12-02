@@ -53,13 +53,8 @@ public class OpenApiConfig {
                 .title(openApiProperties.title())
                 .description(openApiProperties.description())
                 .contact(
-                    new Contact()
-                        .name(openApiProperties.contact().name())
-                        .email(openApiProperties.contact().email()))
-                .license(
-                    new License()
-                        .name(openApiProperties.license().name())
-                        .url(openApiProperties.license().url())))
+                    new Contact().name(openApiProperties.contact().name()).email(openApiProperties.contact().email()))
+                .license(new License().name(openApiProperties.license().name()).url(openApiProperties.license().url())))
         .servers(
             openApiServerProperties.servers().stream()
                 .map(OpenApiSingleServerProperties::generateOpenApiServer)

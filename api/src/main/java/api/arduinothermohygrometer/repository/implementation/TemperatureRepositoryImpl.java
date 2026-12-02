@@ -97,10 +97,6 @@ public class TemperatureRepositoryImpl implements TemperatureRepository {
         WHERE registered_at >= :start AND registered_at < :end
         """;
 
-    jdbcClient
-        .sql(sql)
-        .param("start", date.atStartOfDay())
-        .param("end", date.plusDays(1).atStartOfDay())
-        .update();
+    jdbcClient.sql(sql).param("start", date.atStartOfDay()).param("end", date.plusDays(1).atStartOfDay()).update();
   }
 }

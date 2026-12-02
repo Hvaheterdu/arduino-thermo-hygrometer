@@ -14,8 +14,7 @@ class HumidityDtoMapperTest {
 
   @Test
   void givenValidHumidityDto_thenReturnHumidity() {
-    HumidityDto humidityDto =
-        HumidityDto.builder().registeredAt(LocalDateTime.now()).airHumidity(86.123).build();
+    HumidityDto humidityDto = HumidityDto.builder().registeredAt(LocalDateTime.now()).airHumidity(86.123).build();
 
     Humidity result = humidityDtoMapper.toModel(humidityDto);
 

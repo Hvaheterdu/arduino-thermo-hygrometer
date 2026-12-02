@@ -17,11 +17,9 @@ public record OpenApiSingleServerProperties(
     @NotEmpty Map<String, OpenApiServerVariableProperties> variables) {
   public Server generateOpenApiServer() {
     ServerVariables serverVariables = new ServerVariables();
-    variables.forEach(
-        (key, openApiServerVariableProperties) ->
-            serverVariables.addServerVariable(
-                key,
-                new ServerVariable()._default(openApiServerVariableProperties.defaultValue())));
+    variables.forEach((key, openApiServerVariableProperties) ->
+        serverVariables.addServerVariable(
+            key, new ServerVariable()._default(openApiServerVariableProperties.defaultValue())));
 
     return new Server().url(url).description(description).variables(serverVariables);
   }

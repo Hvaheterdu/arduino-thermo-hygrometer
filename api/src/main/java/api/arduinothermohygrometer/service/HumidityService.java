@@ -16,6 +16,5 @@ public interface HumidityService {
 
   Humidity createHumidity(Humidity humidity) throws ResourceNotCreatedException;
 
-  void deleteHumiditiesByDateOrTimestamp(LocalDateTime registeredAt, boolean dateOnly)
-      throws ResourceNotFoundException;
+  void deleteHumiditiesByDateOrTimestamp(LocalDateTime registeredAt, boolean dateOnly) throws ResourceNotFoundException;
 }

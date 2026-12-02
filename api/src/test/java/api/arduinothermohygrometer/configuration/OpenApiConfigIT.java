@@ -52,8 +52,7 @@ class OpenApiConfigIT {
         .isEqualTo("A Java RESTful API for an Arduino Thermo Hygrometer IoT device.");
     assertThat(buildProperties.getVersion()).isEqualTo("1.0.0-SNAPSHOT");
     assertThat(openApiProperties.contact().name()).isEqualTo("Burhan Mohammad Sarfraz");
-    assertThat(openApiProperties.contact().email())
-        .isEqualTo("burhan.mohammad.sarfraz@outlook.com");
+    assertThat(openApiProperties.contact().email()).isEqualTo("burhan.mohammad.sarfraz@outlook.com");
     assertThat(openApiProperties.license().name()).isEqualTo("MIT license");
     assertThat(openApiProperties.license().url()).isEqualTo("https://mit-license.org/");
   }
@@ -74,25 +73,21 @@ class OpenApiConfigIT {
   @Test
   void givenSpringContext_whenOpenApiBeanCreated_thenServerPropertiesMatch() {
     List<Server> servers = openAPI.getServers();
-    OpenApiSingleServerProperties openApiSingleServerProperties =
-        openApiServerProperties.servers().getFirst();
+    OpenApiSingleServerProperties openApiSingleServerProperties = openApiServerProperties.servers().getFirst();
 
     assertThat(servers)
         .hasSize(1)
         .first()
-        .satisfies(
-            server -> {
-              assertThat(server.getUrl()).isEqualTo(openApiSingleServerProperties.url());
-              assertThat(server.getDescription())
-                  .isEqualTo(openApiSingleServerProperties.description());
-              assertThat(server.getVariables().keySet())
-                  .isEqualTo(openApiSingleServerProperties.variables().keySet());
-              ServerVariable hostServerVariable = server.getVariables().get("host");
-              assertThat(hostServerVariable.getDefault())
-                  .isEqualTo(openApiSingleServerProperties.variables().get("host").defaultValue());
-              ServerVariable portServerVariable = server.getVariables().get("port");
-              assertThat(portServerVariable.getDefault())
-                  .isEqualTo(openApiSingleServerProperties.variables().get("port").defaultValue());
-            });
+        .satisfies(server -> {
+          assertThat(server.getUrl()).isEqualTo(openApiSingleServerProperties.url());
+          assertThat(server.getDescription()).isEqualTo(openApiSingleServerProperties.description());
+          assertThat(server.getVariables().keySet()).isEqualTo(openApiSingleServerProperties.variables().keySet());
+          ServerVariable hostServerVariable = server.getVariables().get("host");
+          assertThat(hostServerVariable.getDefault())
+              .isEqualTo(openApiSingleServerProperties.variables().get("host").defaultValue());
+          ServerVariable portServerVariable = server.getVariables().get("port");
+          assertThat(portServerVariable.getDefault())
+              .isEqualTo(openApiSingleServerProperties.variables().get("port").defaultValue());
+        });
   }
 }

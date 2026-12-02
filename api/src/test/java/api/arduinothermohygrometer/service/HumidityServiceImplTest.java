@@ -74,13 +74,10 @@ class HumidityServiceImplTest {
       assertThat(result)
           .hasSize(1)
           .first()
-          .satisfies(
-              humidity -> {
-                assertThat(humidity.getRegisteredAt())
-                    .isEqualTo(humidities.getFirst().getRegisteredAt());
-                assertThat(humidity.getAirHumidity())
-                    .isEqualTo(humidities.getFirst().getAirHumidity());
-              });
+          .satisfies(humidity -> {
+            assertThat(humidity.getRegisteredAt()).isEqualTo(humidities.getFirst().getRegisteredAt());
+            assertThat(humidity.getAirHumidity()).isEqualTo(humidities.getFirst().getAirHumidity());
+          });
     }
 
     @Test
@@ -97,11 +94,8 @@ class HumidityServiceImplTest {
     void givenValidDate_thenReturnHumidities() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       List<Humidity> humidities =
-          List.of(
-              createHumidity(registeredAt, 70.00),
-              createHumidity(registeredAt.plusHours(1), 65.00));
-      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate()))
-          .thenReturn(humidities);
+          List.of(createHumidity(registeredAt, 70.00), createHumidity(registeredAt.plusHours(1), 65.00));
+      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate())).thenReturn(humidities);
 
       List<Humidity> result = humidityService.getHumiditiesByDateOrTimestamp(registeredAt, true);
 
@@ -109,20 +103,16 @@ class HumidityServiceImplTest {
       assertThat(result)
           .hasSize(2)
           .first()
-          .satisfies(
-              humidity -> {
-                assertThat(humidity.getRegisteredAt())
-                    .isEqualTo(humidities.getFirst().getRegisteredAt());
-                assertThat(humidity.getAirHumidity())
-                    .isEqualTo(humidities.getFirst().getAirHumidity());
-              });
+          .satisfies(humidity -> {
+            assertThat(humidity.getRegisteredAt()).isEqualTo(humidities.getFirst().getRegisteredAt());
+            assertThat(humidity.getAirHumidity()).isEqualTo(humidities.getFirst().getAirHumidity());
+          });
     }
 
     @Test
     void givenInvalidDate_thenThrowResourceNotFoundException() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate()))
-          .thenReturn(emptyList());
+      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate())).thenReturn(emptyList());
 
       assertThatThrownBy(() -> humidityService.getHumiditiesByDateOrTimestamp(registeredAt, true))
           .isInstanceOf(ResourceNotFoundException.class)
@@ -137,8 +127,7 @@ class HumidityServiceImplTest {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       Humidity humidity = createHumidity(registeredAt, 70.00);
       ReflectionTestUtils.setField(humidity, "id", UUID.randomUUID());
-      when(humidityRepository.createHumidity(any(Humidity.class)))
-          .thenReturn(Optional.of(humidity));
+      when(humidityRepository.createHumidity(any(Humidity.class))).thenReturn(Optional.of(humidity));
 
       Humidity result = humidityService.createHumidity(humidity);
 
@@ -187,11 +176,8 @@ class HumidityServiceImplTest {
     void givenValidDate_thenDeleteHumidity() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       List<Humidity> humidities =
-          List.of(
-              createHumidity(registeredAt, 70.00),
-              createHumidity(registeredAt.plusHours(1), 65.00));
-      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate()))
-          .thenReturn(humidities);
+          List.of(createHumidity(registeredAt, 70.00), createHumidity(registeredAt.plusHours(1), 65.00));
+      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate())).thenReturn(humidities);
 
       humidityService.deleteHumiditiesByDateOrTimestamp(registeredAt, true);
 
@@ -202,8 +188,7 @@ class HumidityServiceImplTest {
     @Test
     void givenInvalidDate_thenThrowResourceNotFoundException() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate()))
-          .thenReturn(emptyList());
+      when(humidityRepository.getHumiditiesByDate(registeredAt.toLocalDate())).thenReturn(emptyList());
 
       assertThatThrownBy(() -> humidityService.getHumiditiesByDateOrTimestamp(registeredAt, true))
           .isInstanceOf(ResourceNotFoundException.class)

@@ -18,8 +18,7 @@ public class HumidityController implements HumidityApi {
   private final HumidityService humidityService;
   private final HumidityDtoMapper humidityDtoMapper;
 
-  public HumidityController(
-      final HumidityService humidityService, final HumidityDtoMapper humidityDtoMapper) {
+  public HumidityController(final HumidityService humidityService, final HumidityDtoMapper humidityDtoMapper) {
     this.humidityService = humidityService;
     this.humidityDtoMapper = humidityDtoMapper;
   }
@@ -27,8 +26,7 @@ public class HumidityController implements HumidityApi {
   @Override
   public ResponseEntity<List<HumidityDto>> getHumiditiesByDateOrTimestamp(
       final LocalDateTime registeredAt, final boolean dateOnly) {
-    List<Humidity> humidities =
-        humidityService.getHumiditiesByDateOrTimestamp(registeredAt, dateOnly);
+    List<Humidity> humidities = humidityService.getHumiditiesByDateOrTimestamp(registeredAt, dateOnly);
     List<HumidityDto> humidityDtos = humidities.stream().map(humidityDtoMapper::toDto).toList();
     return ResponseEntity.ok(humidityDtos);
   }

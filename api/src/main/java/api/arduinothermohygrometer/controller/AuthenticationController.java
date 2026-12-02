@@ -30,8 +30,7 @@ public class AuthenticationController implements AuthenticationApi {
 
   public ResponseEntity<JwtTokenResponse> issueToken(final JwtTokenDto jwtTokenDto) {
     boolean correctUsername = securityProperties.username().equals(jwtTokenDto.getUsername());
-    boolean correctPassword =
-        passwordEncoder.matches(jwtTokenDto.getPassword(), securityProperties.passwordHash());
+    boolean correctPassword = passwordEncoder.matches(jwtTokenDto.getPassword(), securityProperties.passwordHash());
     if (!correctUsername || !correctPassword) {
       throw new BadCredentialsException("Invalid credentials.");
     }
@@ -40,8 +39,6 @@ public class AuthenticationController implements AuthenticationApi {
 
     return ResponseEntity.ok()
         .cacheControl(CacheControl.noStore())
-        .body(
-            new JwtTokenResponse(
-                issuedToken.accessToken(), issuedToken.tokenType(), issuedToken.expiresIn()));
+        .body(new JwtTokenResponse(issuedToken.accessToken(), issuedToken.tokenType(), issuedToken.expiresIn()));
   }
 }

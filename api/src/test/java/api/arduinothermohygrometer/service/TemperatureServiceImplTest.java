@@ -69,19 +69,16 @@ class TemperatureServiceImplTest {
       List<Temperature> temperatures = List.of(createTemperature(registeredAt, 70.00));
       when(temperatureRepository.getTemperatureByTimestamp(registeredAt)).thenReturn(temperatures);
 
-      List<Temperature> result =
-          temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, dateOnly);
+      List<Temperature> result = temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, dateOnly);
 
       verify(temperatureRepository).getTemperatureByTimestamp(registeredAt);
       assertThat(result)
           .hasSize(1)
           .first()
-          .satisfies(
-              temperature -> {
-                assertThat(temperature.getRegisteredAt())
-                    .isEqualTo(temperatures.getFirst().getRegisteredAt());
-                assertThat(temperature.getTemp()).isEqualTo(temperatures.getFirst().getTemp());
-              });
+          .satisfies(temperature -> {
+            assertThat(temperature.getRegisteredAt()).isEqualTo(temperatures.getFirst().getRegisteredAt());
+            assertThat(temperature.getTemp()).isEqualTo(temperatures.getFirst().getTemp());
+          });
     }
 
     @Test
@@ -89,8 +86,7 @@ class TemperatureServiceImplTest {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       when(temperatureRepository.getTemperatureByTimestamp(registeredAt)).thenReturn(emptyList());
 
-      assertThatThrownBy(
-              () -> temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, false))
+      assertThatThrownBy(() -> temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, false))
           .isInstanceOf(ResourceNotFoundException.class)
           .hasMessage("Temperatures not found for timestamp " + registeredAt + ".");
     }
@@ -101,32 +97,26 @@ class TemperatureServiceImplTest {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       List<Temperature> temperatures =
           List.of(createTemperature(registeredAt, 70.00), createTemperature(registeredAt, 65.00));
-      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate()))
-          .thenReturn(temperatures);
+      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate())).thenReturn(temperatures);
 
-      List<Temperature> result =
-          temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, dateOnly);
+      List<Temperature> result = temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, dateOnly);
 
       verify(temperatureRepository).getTemperaturesByDate(registeredAt.toLocalDate());
       assertThat(result)
           .hasSize(2)
           .first()
-          .satisfies(
-              temperature -> {
-                assertThat(temperature.getRegisteredAt())
-                    .isEqualTo(temperatures.getFirst().getRegisteredAt());
-                assertThat(temperature.getTemp()).isEqualTo(temperatures.getFirst().getTemp());
-              });
+          .satisfies(temperature -> {
+            assertThat(temperature.getRegisteredAt()).isEqualTo(temperatures.getFirst().getRegisteredAt());
+            assertThat(temperature.getTemp()).isEqualTo(temperatures.getFirst().getTemp());
+          });
     }
 
     @Test
     void givenInvalidDate_thenThrowResourceNotFoundException() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate()))
-          .thenReturn(emptyList());
+      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate())).thenReturn(emptyList());
 
-      assertThatThrownBy(
-              () -> temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, true))
+      assertThatThrownBy(() -> temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, true))
           .isInstanceOf(ResourceNotFoundException.class)
           .hasMessage("Temperatures not found for date " + registeredAt.toLocalDate() + ".");
     }
@@ -139,8 +129,7 @@ class TemperatureServiceImplTest {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       Temperature temperature = createTemperature(registeredAt, 70.00);
       ReflectionTestUtils.setField(temperature, "id", UUID.randomUUID());
-      when(temperatureRepository.createTemperature(any(Temperature.class)))
-          .thenReturn(Optional.of(temperature));
+      when(temperatureRepository.createTemperature(any(Temperature.class))).thenReturn(Optional.of(temperature));
 
       Temperature result = temperatureService.createTemperature(temperature);
 
@@ -153,8 +142,7 @@ class TemperatureServiceImplTest {
     void givenEmptyTemperature_thenThrowResourceNotCreatedException() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       Temperature temperature = createTemperature(registeredAt, 70.00);
-      when(temperatureRepository.createTemperature(any(Temperature.class)))
-          .thenReturn(Optional.empty());
+      when(temperatureRepository.createTemperature(any(Temperature.class))).thenReturn(Optional.empty());
 
       assertThatThrownBy(() -> temperatureService.createTemperature(temperature))
           .isInstanceOf(ResourceNotCreatedException.class)
@@ -182,8 +170,7 @@ class TemperatureServiceImplTest {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
       when(temperatureRepository.getTemperatureByTimestamp(registeredAt)).thenReturn(emptyList());
 
-      assertThatThrownBy(
-              () -> temperatureService.deleteTemperaturesByDateOrTimestamp(registeredAt, false))
+      assertThatThrownBy(() -> temperatureService.deleteTemperaturesByDateOrTimestamp(registeredAt, false))
           .isInstanceOf(ResourceNotFoundException.class)
           .hasMessage("Temperatures not found for timestamp " + registeredAt + ".");
     }
@@ -193,11 +180,8 @@ class TemperatureServiceImplTest {
       boolean dateOnly = true;
       LocalDateTime registeredAt = LocalDateTime.now();
       List<Temperature> temperatures =
-          List.of(
-              createTemperature(registeredAt, 70.00),
-              createTemperature(registeredAt.plusHours(1), 65.00));
-      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate()))
-          .thenReturn(temperatures);
+          List.of(createTemperature(registeredAt, 70.00), createTemperature(registeredAt.plusHours(1), 65.00));
+      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate())).thenReturn(temperatures);
 
       temperatureService.deleteTemperaturesByDateOrTimestamp(registeredAt, dateOnly);
 
@@ -208,11 +192,9 @@ class TemperatureServiceImplTest {
     @Test
     void givenInvalidDate_thenThrowResourceNotFoundException() {
       LocalDateTime registeredAt = LocalDateTime.now();
-      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate()))
-          .thenReturn(emptyList());
+      when(temperatureRepository.getTemperaturesByDate(registeredAt.toLocalDate())).thenReturn(emptyList());
 
-      assertThatThrownBy(
-              () -> temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, true))
+      assertThatThrownBy(() -> temperatureService.getTemperaturesByDateOrTimestamp(registeredAt, true))
           .isInstanceOf(ResourceNotFoundException.class)
           .hasMessage("Temperatures not found for date " + registeredAt.toLocalDate() + ".");
     }

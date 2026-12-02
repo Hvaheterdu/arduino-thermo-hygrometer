@@ -31,19 +31,18 @@ public class BatteryServiceImpl implements BatteryService {
     Battery battery =
         batteryRepository
             .getBatteryById(id)
-            .orElseThrow(
-                () -> {
-                  log.error("Battery with id={} not found.", id);
-                  return new ResourceNotFoundException("Battery not found.");
-                });
+            .orElseThrow(() -> {
+              log.error("Battery with id={} not found.", id);
+              return new ResourceNotFoundException("Battery not found.");
+            });
 
     log.info("Battery with id={} retrieved.", id);
     return battery;
   }
 
   @Override
-  public List<Battery> getBatteriesByDateOrTimestamp(
-      final LocalDateTime registeredAt, final boolean dateOnly) throws ResourceNotFoundException {
+  public List<Battery> getBatteriesByDateOrTimestamp(final LocalDateTime registeredAt, final boolean dateOnly)
+      throws ResourceNotFoundException {
     log.info("Retrieving batteries registeredAt={}, dateOnly={}.", registeredAt, dateOnly);
 
     List<Battery> batteries =
@@ -55,9 +54,7 @@ public class BatteryServiceImpl implements BatteryService {
       log.info(REGISTERED_AT_NOT_FOUND, registeredAt);
       throw new ResourceNotFoundException(
           "Batteries not found for "
-              + (dateOnly
-                  ? "date " + registeredAt.toLocalDate() + "."
-                  : "timestamp " + registeredAt + "."));
+              + (dateOnly ? "date " + registeredAt.toLocalDate() + "." : "timestamp " + registeredAt + "."));
     }
 
     log.info("Batteries registeredAt={} retrieved.", registeredAt);
@@ -71,22 +68,19 @@ public class BatteryServiceImpl implements BatteryService {
     Battery createdBattery =
         batteryRepository
             .createBattery(battery)
-            .orElseThrow(
-                () -> {
-                  log.error("Battery cannot be created.");
-                  return new ResourceNotCreatedException("Battery cannot be created.");
-                });
+            .orElseThrow(() -> {
+              log.error("Battery cannot be created.");
+              return new ResourceNotCreatedException("Battery cannot be created.");
+            });
 
     log.info(
-        "Battery with id={} and registered_at={} created.",
-        createdBattery.getId(),
-        createdBattery.getRegisteredAt());
+        "Battery with id={} and registered_at={} created.", createdBattery.getId(), createdBattery.getRegisteredAt());
     return createdBattery;
   }
 
   @Override
-  public void deleteBatteriesByDateOrTimestamp(
-      final LocalDateTime registeredAt, final boolean dateOnly) throws ResourceNotFoundException {
+  public void deleteBatteriesByDateOrTimestamp(final LocalDateTime registeredAt, final boolean dateOnly)
+      throws ResourceNotFoundException {
     log.info("Deleting batteries registeredAt={}, dateOnly={}.", registeredAt, dateOnly);
 
     List<Battery> batteries =
@@ -98,9 +92,7 @@ public class BatteryServiceImpl implements BatteryService {
       log.info(REGISTERED_AT_NOT_FOUND, registeredAt);
       throw new ResourceNotFoundException(
           "Batteries not found for "
-              + (dateOnly
-                  ? "date " + registeredAt.toLocalDate() + "."
-                  : "timestamp " + registeredAt + "."));
+              + (dateOnly ? "date " + registeredAt.toLocalDate() + "." : "timestamp " + registeredAt + "."));
     }
 
     Battery firstBattery = batteries.getFirst();

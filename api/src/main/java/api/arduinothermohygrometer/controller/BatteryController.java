@@ -18,8 +18,7 @@ public class BatteryController implements BatteryApi {
   private final BatteryService batteryService;
   private final BatteryDtoMapper batteryDtoMapper;
 
-  public BatteryController(
-      final BatteryService batteryService, final BatteryDtoMapper batteryDtoMapper) {
+  public BatteryController(final BatteryService batteryService, final BatteryDtoMapper batteryDtoMapper) {
     this.batteryService = batteryService;
     this.batteryDtoMapper = batteryDtoMapper;
   }

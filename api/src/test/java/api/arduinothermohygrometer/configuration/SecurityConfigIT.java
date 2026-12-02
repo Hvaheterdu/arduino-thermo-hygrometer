@@ -101,12 +101,7 @@ class SecurityConfigIT {
 
     @Test
     void givenNoJwt_whenGettingInfo_thenReturn401Unauthorized() {
-      mockMvcTester
-          .get()
-          .uri("/actuator/info")
-          .exchange()
-          .assertThat()
-          .hasStatus(HttpStatus.UNAUTHORIZED);
+      mockMvcTester.get().uri("/actuator/info").exchange().assertThat().hasStatus(HttpStatus.UNAUTHORIZED);
     }
   }
 

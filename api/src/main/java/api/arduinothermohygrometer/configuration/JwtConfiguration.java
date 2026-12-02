@@ -45,15 +45,12 @@ public class JwtConfiguration {
 
   @Bean
   JwtDecoder jwtDecoder(final SecretKey jwtSecretKey) {
-    var nimbusJwtDecoder =
-        NimbusJwtDecoder.withSecretKey(jwtSecretKey).macAlgorithm(MacAlgorithm.HS512).build();
-    OAuth2TokenValidator<Jwt> issuerValidator =
-        JwtValidators.createDefaultWithIssuer(securityProperties.jwtIssuer());
+    var nimbusJwtDecoder = NimbusJwtDecoder.withSecretKey(jwtSecretKey).macAlgorithm(MacAlgorithm.HS512).build();
+    OAuth2TokenValidator<Jwt> issuerValidator = JwtValidators.createDefaultWithIssuer(securityProperties.jwtIssuer());
     OAuth2TokenValidator<Jwt> audienceValidator =
         new JwtClaimValidator<Collection<String>>(
             "aud", audience -> audience.contains(securityProperties.jwtAudience()));
-    nimbusJwtDecoder.setJwtValidator(
-        new DelegatingOAuth2TokenValidator<>(issuerValidator, audienceValidator));
+    nimbusJwtDecoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(issuerValidator, audienceValidator));
 
     return nimbusJwtDecoder;
   }

@@ -16,6 +16,5 @@ public interface BatteryService {
 
   Battery createBattery(Battery battery) throws ResourceNotCreatedException;
 
-  void deleteBatteriesByDateOrTimestamp(LocalDateTime registeredAt, boolean dateOnly)
-      throws ResourceNotFoundException;
+  void deleteBatteriesByDateOrTimestamp(LocalDateTime registeredAt, boolean dateOnly) throws ResourceNotFoundException;
 }

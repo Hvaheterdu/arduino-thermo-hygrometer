@@ -32,8 +32,7 @@ class AuthenticationControllerTest extends WebMvcTestBase {
 
   @Autowired private MockMvcTester mockMvcTester;
 
-  ClassPathResource validIssuedTokenResponse =
-      new ClassPathResource("testfiles/get_issued_token_response.json");
+  ClassPathResource validIssuedTokenResponse = new ClassPathResource("testfiles/get_issued_token_response.json");
 
   @Test
   void givenValidCredentials_whenIssuingToken_thenReturn200OK() {
@@ -103,24 +102,15 @@ class AuthenticationControllerTest extends WebMvcTestBase {
   @Test
   void givenMissingCredentials_whenIssuingToken_thenReturn400BadRequest() {
     MvcTestResult result =
-        mockMvcTester
-            .post()
-            .uri("/auth/token")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content("{}")
-            .exchange();
+        mockMvcTester.post().uri("/auth/token").contentType(MediaType.APPLICATION_JSON).content("{}").exchange();
 
     verify(jwtTokenService, never()).issueToken();
     assertThat(result)
         .hasStatus(HttpStatus.BAD_REQUEST)
         .bodyJson()
+        .hasPathSatisfying("$.detail", path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
+        .hasPathSatisfying("$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
         .hasPathSatisfying(
-            "$.detail",
-            path -> assertThat(path).asString().isEqualTo("One or more fields are invalid."))
-        .hasPathSatisfying(
-            "$.title", path -> assertThat(path).asString().isEqualTo("Entity validation error."))
-        .hasPathSatisfying(
-            "$.errors",
-            path -> assertThat(path).asInstanceOf(InstanceOfAssertFactories.LIST).hasSize(2));
+            "$.errors", path -> assertThat(path).asInstanceOf(InstanceOfAssertFactories.LIST).hasSize(2));
   }
 }

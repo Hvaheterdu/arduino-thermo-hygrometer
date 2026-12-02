@@ -74,13 +74,10 @@ class BatteryServiceImplTest {
       assertThat(result)
           .hasSize(1)
           .first()
-          .satisfies(
-              battery -> {
-                assertThat(battery.getRegisteredAt())
-                    .isEqualTo(batteries.getFirst().getRegisteredAt());
-                assertThat(battery.getBatteryStatus())
-                    .isEqualTo(batteries.getFirst().getBatteryStatus());
-              });
+          .satisfies(battery -> {
+            assertThat(battery.getRegisteredAt()).isEqualTo(batteries.getFirst().getRegisteredAt());
+            assertThat(battery.getBatteryStatus()).isEqualTo(batteries.getFirst().getBatteryStatus());
+          });
     }
 
     @Test
@@ -96,8 +93,7 @@ class BatteryServiceImplTest {
     @Test
     void givenValidDate_thenReturnBatteries() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-      List<Battery> batteries =
-          List.of(createBattery(registeredAt, 90), createBattery(registeredAt.plusHours(1), 85));
+      List<Battery> batteries = List.of(createBattery(registeredAt, 90), createBattery(registeredAt.plusHours(1), 85));
       when(batteryRepository.getBatteriesByDate(registeredAt.toLocalDate())).thenReturn(batteries);
 
       List<Battery> result = batteryService.getBatteriesByDateOrTimestamp(registeredAt, true);
@@ -106,20 +102,16 @@ class BatteryServiceImplTest {
       assertThat(result)
           .hasSize(2)
           .first()
-          .satisfies(
-              battery -> {
-                assertThat(battery.getRegisteredAt())
-                    .isEqualTo(batteries.getFirst().getRegisteredAt());
-                assertThat(battery.getBatteryStatus())
-                    .isEqualTo(batteries.getFirst().getBatteryStatus());
-              });
+          .satisfies(battery -> {
+            assertThat(battery.getRegisteredAt()).isEqualTo(batteries.getFirst().getRegisteredAt());
+            assertThat(battery.getBatteryStatus()).isEqualTo(batteries.getFirst().getBatteryStatus());
+          });
     }
 
     @Test
     void givenInvalidDate_thenThrowResourceNotFoundException() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-      when(batteryRepository.getBatteriesByDate(registeredAt.toLocalDate()))
-          .thenReturn(emptyList());
+      when(batteryRepository.getBatteriesByDate(registeredAt.toLocalDate())).thenReturn(emptyList());
 
       assertThatThrownBy(() -> batteryService.getBatteriesByDateOrTimestamp(registeredAt, true))
           .isInstanceOf(ResourceNotFoundException.class)
@@ -182,8 +174,7 @@ class BatteryServiceImplTest {
     @Test
     void givenValidDate_thenDeleteBattery() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-      List<Battery> batteries =
-          List.of(createBattery(registeredAt, 90), createBattery(registeredAt.plusHours(1), 85));
+      List<Battery> batteries = List.of(createBattery(registeredAt, 90), createBattery(registeredAt.plusHours(1), 85));
       when(batteryRepository.getBatteriesByDate(registeredAt.toLocalDate())).thenReturn(batteries);
 
       batteryService.deleteBatteriesByDateOrTimestamp(registeredAt, true);
@@ -195,8 +186,7 @@ class BatteryServiceImplTest {
     @Test
     void givenInvalidDate_thenThrowResourceNotFoundException() {
       LocalDateTime registeredAt = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-      when(batteryRepository.getBatteriesByDate(registeredAt.toLocalDate()))
-          .thenReturn(emptyList());
+      when(batteryRepository.getBatteriesByDate(registeredAt.toLocalDate())).thenReturn(emptyList());
 
       assertThatThrownBy(() -> batteryService.getBatteriesByDateOrTimestamp(registeredAt, true))
           .isInstanceOf(ResourceNotFoundException.class)

@@ -14,8 +14,7 @@ class BatteryDtoMapperTest {
 
   @Test
   void givenValidBatteryDto_thenReturnBattery() {
-    BatteryDto batteryDto =
-        BatteryDto.builder().registeredAt(LocalDateTime.now()).batteryStatus(95).build();
+    BatteryDto batteryDto = BatteryDto.builder().registeredAt(LocalDateTime.now()).batteryStatus(95).build();
 
     Battery result = batteryDtoMapper.toModel(batteryDto);
 
