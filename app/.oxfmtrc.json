@@ -17,8 +17,8 @@
     "coverage",
     "dist",
     "node_modules",
+    "src/generert/",
     "**/*.d.ts",
-    "**/*.generated.ts",
     "package-lock.json"
   ]
 }

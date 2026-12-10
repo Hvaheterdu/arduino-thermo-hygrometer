@@ -40,7 +40,7 @@
     "last 1 edge version"
   ],
   "engines": {
-    "node": "~26.14.0",
+    "node": "~26.15.0",
     "npm": "~11.20.0"
   },
   "scripts": {
@@ -49,9 +49,10 @@
     "build:staging": "tsc -b && vite build --mode staging",
     "build:production": "tsc -b && vite build --mode production",
     "dev": "vite",
-    "generate-types": "npm --prefix tools/openapi run generate",
-    "generate-types:check": "npm --prefix tools/openapi run check",
-    "setup:types": "npm --prefix tools/openapi ci",
+    "generate-types": "npm run generate-types:clean && openapi-generator-cli generate",
+    "generate-types:clean": "mkdir -p ./src/generert/arduino-thermo-hygrometer && find ./src/generert/arduino-thermo-hygrometer -type f ! -name '.openapi-generator-ignore' -exec rm -f {} +",
+    "generate-types:powershell": "npm run generate-types:clean:powershell && openapi-generator-cli generate",
+    "generate-types:clean:powershell": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force -Path './src/generert/arduino-thermo-hygrometer' | Out-Null; Get-ChildItem -Path './src/generert/arduino-thermo-hygrometer' -File -Recurse | Where-Object Name -ne '.openapi-generator-ignore' | Remove-Item -Force\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint",
@@ -62,16 +63,17 @@
     "test:run": "vitest run"
   },
   "dependencies": {
-    "antd": "^6.7.2",
+    "antd": "^6.7.3",
     "dayjs": "^1.11.23",
     "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
-    "react-router": "8.5.3",
+    "react-hook-form": "^7.93.0",
+    "react-router": "8.5.4",
     "swr": "^2.5.1"
   },
   "devDependencies": {
+    "@openapitools/openapi-generator-cli": "^2.44.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
@@ -82,12 +84,12 @@
     "eslint-plugin-testing-library": "^7.16.3",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
-    "msw": "^3.0.8",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
+    "msw": "^3.0.10",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }

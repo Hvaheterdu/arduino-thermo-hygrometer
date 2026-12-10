@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.8.0",
+    "generators": {
+      "arduino-thermohygrometer-api": {
+        "generatorName": "typescript-axios",
+        "inputSpec": "./openapi-specification/arduino-thermo-hygrometer-api.yaml",
+        "output": "./src/generert/arduino-thermo-hygrometer"
+      }
+    }
+  }
+}
