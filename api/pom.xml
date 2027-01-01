@@ -52,7 +52,7 @@
 
         <postgresql.version>42.7.15</postgresql.version>
 
-        <springdoc-openapi-starter-webmvc-ui.version>3.2.1</springdoc-openapi-starter-webmvc-ui.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.3.1</springdoc-openapi-starter-webmvc-ui.version>
 
         <jackson-databind-nullable.version>0.2.13</jackson-databind-nullable.version>
         <okhttp3.version>5.5.1</okhttp3.version>
